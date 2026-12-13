@@ -1,0 +1,22 @@
+﻿{
+    "fecha":  "2026-12-13T11:42:15",
+    "diapositivas_principales":  17,
+    "anexos":  11,
+    "recursos_referenciados":  26,
+    "rutas_faltantes":  [
+
+                        ],
+    "png_validados":  23,
+    "validacion_png":  "23 PNG_VALIDOS",
+    "csv":  [
+                "bandas_m4.csv",
+                "et_externa_modelos.csv",
+                "eventos_modelos.csv",
+                "firmas_modelos.csv",
+                "mc2000_estadisticas_nse.csv",
+                "metricas_modelos.csv",
+                "procesos_m4b_bandas.csv",
+                "seguimiento_manual_hbv.csv"
+            ],
+    "dependencias_externas_criticas":  "ninguna"
+}
