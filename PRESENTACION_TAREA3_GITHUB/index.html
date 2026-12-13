@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarea 3 | Modelación hidrológica</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b3046' d='M32 4C19 21 10 31 10 43a22 22 0 0 0 44 0C54 31 45 21 32 4Z'/%3E%3Cpath fill='%2327a8e0' d='M20 44c4 5 19 7 25-5-1 10-17 15-25 5Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar" aria-label="Controles de presentación">
+    <button id="menuBtn" aria-expanded="false" aria-controls="slideMenu">Índice</button>
+    <div class="toolbar-title">Tarea 3 · Ponte do Itabapoana</div>
+    <div class="toolbar-actions">
+      <button id="prevBtn" aria-label="Diapositiva anterior">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="nextBtn" aria-label="Diapositiva siguiente">→</button>
+      <button id="fullBtn">Pantalla completa</button>
+    </div>
+  </header>
+  <nav id="slideMenu" class="slide-menu" aria-label="Índice de diapositivas"></nav>
+  <div class="progress"><span id="progressBar"></span></div>
+
+  <main id="deck">
+    <section id="slide-1" class="slide cover active" data-section="principal" data-title="Portada">
+      <div class="cover-copy">
+        <p class="eyebrow">Universidad Nacional de Colombia · Facultad de Minas · Hidrología</p>
+        <h1>TAREA 3<br>MODELACIÓN HIDROLÓGICA</h1>
+        <p class="lead">Transformación de precipitación en escorrentía en la cuenca Ponte do Itabapoana, Brasil</p>
+        <p class="subtitle">CAMELS-BR 57830000 · Tarea 3</p>
+        <p class="team">JAIME JULIAN ERIRA</p>
+        <p class="professor">Profesor Carlos David Hoyos</p>
+      </div>
+      <figure class="cover-map">
+        <img src="assets/mapas/cuenca_insumos_espaciales.png" alt="Mapa de insumos espaciales de la cuenca">
+        <figcaption>Cuenca e insumos espaciales usados en la modelación</figcaption>
+      </figure>
+      <footer>10 min de exposición · anexos para sustentación</footer>
+    </section>
+
+    <section id="slide-2" class="slide" data-section="principal" data-title="Problema e hipótesis">
+      <div class="slide-head"><span>01</span><h2>¿Por qué la misma lluvia puede producir caudales distintos?</h2><p>La humedad antecedente, la demanda evaporativa y la heterogeneidad espacial cambian el reparto del agua en Ponte do Itabapoana.</p></div>
+      <div class="two-col hypothesis-layout">
+        <div>
+          <div class="question">¿Dónde se almacena el agua y qué controla su salida?</div>
+          <div class="flow-words"><b>Precipitación</b><i>→</i><b>suelo</b><i>→</i><b>respuesta rápida y lenta</b><i>→</i><b>caudal</b></div>
+          <p>El trabajo contrasta modelos con complejidad creciente y conserva hipótesis formuladas antes de las simulaciones.</p>
+        </div>
+        <div class="hypothesis-cards">
+          <article><strong>Humedad antecedente</strong><span>¿El suelo condiciona recarga, evapotranspiración y respuesta rápida?</span></article>
+          <article><strong>Memoria y drenaje</strong><span>¿Cómo separan los reservorios la respuesta rápida de la lenta?</span></article>
+          <article><strong>Heterogeneidad</strong><span>¿Qué cambian el forzamiento espacial y la capacidad de almacenamiento?</span></article>
+        </div>
+      </div>
+      <p class="note-strip">El caudal permite evaluar la salida del sistema. Los estados internos y los parámetros requieren evidencia adicional para interpretarse de forma única.</p>
+      <footer>Hipótesis originales y criterios completos: Anexo A10</footer>
+    </section>
+
+    <section id="slide-3" class="slide" data-section="principal" data-title="Cuenca, datos y balance">
+      <div class="slide-head"><span>02</span><h2>Datos y balance hídrico</h2><p>La simulación continua integra precipitación, demanda evaporativa y caudal observado sin imputar ausencias.</p></div>
+      <div class="three-col">
+        <article class="metric-panel"><h3>Área oficial</h3><strong>2.792,806</strong><small>km²</small><p>Conversión auditada: <em>q = 86,4 · Q / A</em></p></article>
+        <article class="metric-panel"><h3>Forzamientos</h3><strong>PL diaria</strong><small>+ ETo FAO-56 Ruta B</small><p>Precipitación de pluviómetros y ETo ponderada espacialmente.</p></article>
+        <article class="metric-panel"><h3>Evaluación</h3><strong>Q CAMELS-BR</strong><small>m³/s y mm/día</small><p>Máscaras A y B conservan solo fechas observadas válidas.</p></article>
+      </div>
+      <div class="source-table"><table><thead><tr><th>Variable</th><th>Fuente y significado</th><th>Resolución y unidad</th><th>Uso</th></tr></thead><tbody><tr><td>P / PL</td><td>Precipitación local observada; se distribuye por banda con ERA5-Land</td><td>Diaria, mm/día</td><td>Forzamiento</td></tr><tr><td>ETp</td><td>ETo FAO-56 Ruta B ponderada espacialmente</td><td>Diaria, mm/día</td><td>Demanda evaporativa</td></tr><tr><td>Qobs</td><td>CAMELS-BR 57830000, convertido a lámina</td><td>Diaria, mm/día</td><td>Calibración y validación</td></tr><tr><td>ET real</td><td>Salida simulada del balance</td><td>Diaria, mm/día</td><td>Diagnóstico físico</td></tr></tbody></table></div>
+      <div class="two-col figure-with-note">
+        <figure><img class="zoomable" src="assets/figuras/budyko_anual_modelos.png" alt="Trayectoria anual Budyko de los modelos"><figcaption>Budyko anual: ET residual y ET simulada se distinguen.</figcaption></figure>
+        <div><h3>Interpretación del balance</h3><p><b>P − q</b> representa una ET residual solo bajo supuestos sobre almacenamiento e intercambios externos. Los modelos estiman ET real de forma explícita.</p><p>TerraClimate y MOD16 se usan como referencias externas; no son observaciones directas de ET.</p><img class="zoomable compact-figure" src="assets/figuras/et_externa_mae.png" alt="MAE de ET externa"></div>
+      </div>
+      <footer>Fuentes: base hidrológica diaria, Tarea 2, comparación Budyko y ET externa</footer>
+    </section>
+
+    <section id="slide-4" class="slide" data-section="principal" data-title="Evolución de modelos">
+      <div class="slide-head"><span>03</span><h2>Cuatro maneras de representar la cuenca</h2><p>Cada modelo incorpora un proceso o fuente de heterogeneidad adicional.</p></div>
+      <div class="model-ladder model-schematics">
+        <article class="m1"><b>M1</b><h3>Reservorio lineal</h3><div class="mini-flow">P, ETp → <strong>S</strong> → E + q</div><p>1 estado, 2 parámetros: k y Sc.</p><code>W = S + P; E = min(W, ETp·min(1,W/Sc)); q = k·(W−E)</code></article>
+        <article class="m2"><b>M2</b><h3>HBV agregado</h3><div class="mini-flow">P, ETp → <strong>SM</strong> → <strong>U</strong> + <strong>L</strong> → qr + qb</div><p>3 estados, 6 parámetros y 3 transferencias R, X, D.</p><code>q = qr + qb</code></article>
+        <article class="m4a"><b>M4a</b><h3>HBV semidistribuido</h3><div class="mini-flow">4 × [Pᵢ, ETpᵢ → SMᵢ,Uᵢ,Lᵢ → qᵢ] → Σwᵢqᵢ</div><p>12 estados locales; seis parámetros compartidos.</p><code>q = Σ wᵢqᵢ</code></article>
+        <article class="m4b"><b>M4b</b><h3>HBV con FC heterogénea</h3><div class="mini-flow">M4a + FCᵢ = λ·AWCᵢ</div><p>12 estados; λ es libre y FCᵢ deriva del AWC, no añade cuatro parámetros libres.</p><code>FCᵢ = λ · AWCᵢ</code></article>
+      </div>
+      <footer>Variables, rangos y parámetros óptimos: Anexo A3</footer>
+    </section>
+
+    <section id="slide-5" class="slide hbv-slide" data-section="principal" data-title="Funcionamiento de HBV">
+      <div class="slide-head"><span>04</span><h2>HBV actualiza tres almacenamientos en un orden diario definido</h2><p>Seleccione un compartimento o flujo. Los subíndices “prev”, “*” y “nuevo” distinguen el instante de cada estado.</p></div>
+      <div class="hbv-grid">
+        <svg class="hbv-diagram" viewBox="0 0 850 430" role="img" aria-label="Diagrama interactivo de HBV simplificado">
+          <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="currentColor"/></marker></defs>
+          <text x="70" y="48" class="svg-label">P [mm/d]</text><line class="flow p" x1="105" y1="55" x2="215" y2="125" marker-end="url(#arrow)" data-flow="P"/>
+          <rect class="store sm" x="190" y="125" width="190" height="110" rx="14" data-flow="SM"/><text x="258" y="170" class="svg-store">SMprev</text><text x="216" y="207" class="svg-small">suelo · FC, β, LP</text>
+          <line class="flow et" x1="284" y1="125" x2="284" y2="55" marker-end="url(#arrow)" data-flow="E"/><text x="302" y="76" class="svg-label">E</text>
+          <line class="flow r" x1="380" y1="155" x2="480" y2="155" marker-end="url(#arrow)" data-flow="R"/><text x="420" y="138" class="svg-label">R</text>
+          <line class="flow x" x1="380" y1="215" x2="480" y2="185" marker-end="url(#arrow)" data-flow="X"/><text x="420" y="220" class="svg-label">X</text>
+          <rect class="store u" x="485" y="120" width="150" height="95" rx="14" data-flow="U"/><text x="535" y="165" class="svg-store">U*</text><text x="516" y="192" class="svg-small">R + X; PERC, k₁</text>
+          <line class="flow d" x1="560" y1="215" x2="560" y2="285" marker-end="url(#arrow)" data-flow="D"/><text x="580" y="257" class="svg-label">D</text>
+          <rect class="store l" x="485" y="285" width="150" height="90" rx="14" data-flow="L"/><text x="540" y="330" class="svg-store">L*</text><text x="519" y="355" class="svg-small">D; k₂ &lt; k₁</text>
+          <line class="flow qr" x1="635" y1="165" x2="770" y2="165" marker-end="url(#arrow)" data-flow="qr"/><text x="680" y="146" class="svg-label">qr</text>
+          <line class="flow qb" x1="635" y1="330" x2="770" y2="330" marker-end="url(#arrow)" data-flow="qb"/><text x="680" y="312" class="svg-label">qb</text>
+          <line class="flow q" x1="770" y1="165" x2="770" y2="330" marker-end="url(#arrow)" data-flow="q"/><text x="787" y="252" class="svg-label">q</text>
+        </svg>
+        <aside id="hbvInfo" class="hbv-info"><h3>SMprev · almacenamiento de suelo</h3><p>La humedad antecedente controla la recarga no lineal, el excedente y la limitación de la ET.</p><code>R = P · (SMprev / FC)<sup>β</sup></code><p><b>Unidad:</b> mm. Parámetros relacionados: FC, β y LP.</p></aside>
+      </div>
+      <div class="equation-row"><span>1 R</span><code>R=P(SMprev/FC)<sup>β</sup></code><span>2 Wbruto</span><code>SMprev+P−R</code><span>3 X,W</span><code>X=max(0,Wbruto−FC); W=min(Wbruto,FC)</code><span>4 E</span><code>SMnuevo=W−E</code><span>5–7 U,L,q</span><code>U*=Uprev+R+X; L*=Lprev+D; q=qr+qb</code></div>
+      <div class="manual-widget"><button id="manualDay1" class="selected">Día 1: pulso</button><button id="manualDay2">Día 2: vaciado</button><div id="manualExample">Cargando ejemplo de verificación…</div></div>
+      <footer>Implementación: <code>paso_m2</code>; ejemplo sintético de verificación, no evento observado</footer>
+    </section>
+
+    <section id="slide-6" class="slide" data-section="principal" data-title="Suelos y semidistribución">
+      <div class="slide-head"><span>05</span><h2>Cuatro bandas llevan el forzamiento y el suelo al modelo</h2><p>M4a comparte parámetros. M4b mantiene la geometría y usa FC espacialmente variable.</p></div>
+      <div class="two-col figure-with-note">
+        <figure><img class="zoomable" src="assets/mapas/bandas_altitudinales_4.png" alt="Mapa de cuatro bandas altitudinales"><figcaption>Bandas conservativas por cuantiles. Cada unidad representa aproximadamente 698,2 km².</figcaption></figure>
+        <div><h3>Configuración de referencia</h3><div id="bandTable" class="data-table loading">Cargando unidades…</div><p><code>AWCᵢ=Σ(θFC,j−θWP,j)Δzⱼ</code> con θFC = wv0033, θWP = wv1500 y seis capas hasta 1 m.</p><p>El escenario de referencia no aplica cfvo. <code>FCᵢ=λ·AWCᵢ</code>: FC es una capacidad conceptual derivada, no una propiedad medida directamente.</p></div>
+      </div>
+      <footer>Fuentes: bandas conservativas, AWC y entradas M4 candidatas</footer>
+    </section>
+
+    <section id="slide-7" class="slide" data-section="principal" data-title="Proceso a código">
+      <div class="slide-head"><span>06</span><h2>El código conserva el orden físico del paso diario</h2><p>Datos y parámetros alimentan estados; los diagnósticos externos verifican lo que ocurre después.</p></div>
+      <div class="code-flow"><span>Datos diarios</span><i>→</i><span>Estados iniciales</span><i>→</i><span>Paso HBV</span><i>→</i><span>Series continuas</span><i>→</i><span>Balance y métricas</span></div>
+      <div class="two-col">
+        <pre><code>R = P * (SMprev / FC)**beta
+Wb = SMprev + P - R
+X = max(0, Wb - FC); W = min(Wb, FC)
+E = min(W, ETp * min(1, W/(LP*FC)))
+Ustar = Uprev + R + X; D = min(PERC, Ustar)
+qr = k1 * (Ustar - D)
+Lstar = Lprev + D; qb = k2 * Lstar</code></pre>
+        <div><h3>Auditoría independiente</h3><p><code>Residual diario = P − E − q − ΔS</code></p><p>Día 1: 80 + 80 − 4 − 16,3 = 139,7 mm. Día 2: 139,7 + 0 − 4 − 9,465 = 126,235 mm.</p><p>Las auditorías de M1, M2, M4a y M4b verificaron balances, independencia respecto a Q observado y detección de errores deliberados.</p><a class="jump" href="#a-codigo">Ver seguimiento manual completo</a></div>
+      </div>
+      <footer>Fuentes: núcleo M2 y auditorías físicas documentadas</footer>
+    </section>
+
+    <section id="slide-8" class="slide" data-section="principal" data-title="Calibración y validación">
+      <div class="slide-head"><span>07</span><h2>El ajuste ocurre en A; B evalúa transferencia</h2><p>El calentamiento separa la memoria inicial de la evaluación histórica.</p></div>
+      <div class="timeline"><div class="warm"><b>1998-01-01 a 1999-07-31</b><span>60 ciclos de 577 días para converger los estados</span></div><div class="block a"><b>A · 1999-08-01 a 2011-07-31</b><span>4.383 días simulados; 3.881 Q válidos</span><small>Calibración V1</small></div><div class="block b"><b>B · 2011-08-01 a 2024-07-31</b><span>4.749 días simulados; 4.465 Q válidos</span><small>Validación de transferencia</small></div></div>
+      <div class="experiment-table"><table><thead><tr><th>Experimento</th><th>Ajuste</th><th>Contraste</th><th>Modelos</th></tr></thead><tbody><tr><td>V1</td><td>A</td><td>B</td><td>M1, M2, M4a, M4b</td></tr><tr><td>V2</td><td>B</td><td>A</td><td>M2</td></tr><tr><td>V3</td><td>Años húmedos</td><td>Años secos</td><td>M2</td></tr><tr><td>V4</td><td>Años secos</td><td>Años húmedos</td><td>M2</td></tr><tr><td>V1-KGE</td><td>A</td><td>B</td><td>M2</td></tr></tbody></table></div>
+      <div class="note-strip">Differential Evolution: semilla 202609, popsize 12, maxiter 120, tol 0,001, polish=false. Las métricas comparan solo fechas con Q observado; los días sin Q no se eliminan de la simulación ni del balance.</div>
+      <footer>Resultados de V1–V4 y V1-KGE: Anexos A3 y A4</footer>
+    </section>
+
+    <section id="slide-9" class="slide" data-section="principal" data-title="Resultados de calibración y validación">
+      <div class="slide-head"><span>08</span><h2>El depósito de suelo y las dos salidas explican el mayor salto de desempeño</h2><p>Comparación V1 con fechas y máscaras homogéneas. B se muestra como diagnóstico de transferencia.</p></div>
+      <div class="segmented" data-toggle="metrics"><button class="selected" data-period="A">A · calibración V1</button><button data-period="B">B · transferencia</button></div>
+      <div id="metricsTable" class="metrics-table loading">Cargando métricas finales…</div>
+      <div class="two-col compact-row"><figure><img class="zoomable" src="assets/figuras/metricas_nse.png" alt="Comparación de NSE"><figcaption>NSE por modelo y periodo.</figcaption></figure><figure><img class="zoomable" src="assets/figuras/metricas_kge.png" alt="Comparación de KGE"><figcaption>KGE por modelo y periodo.</figcaption></figure></div>
+      <div class="takeaway">NSE mide eficiencia respecto a la media observada; NSElog enfatiza caudales bajos; KGE combina correlación, variabilidad y sesgo; PBIAS expresa sesgo de volumen y MAE el error medio. En B los modelos HBV mantienen NSE≈0,818–0,820, pero sobreestiman volumen entre 9,71 % y 10,59 %. La exportación definitiva homogénea disponible para esta comparación no incluye NSElog para los cuatro modelos; por ello esta lámina no atribuye ni compara NSElog entre M1, M2, M4a y M4b.</div>
+      <footer>La extensión 2024 (76 Q válidos) es un diagnóstico adicional: NSE negativo en los cuatro modelos; no participa en selección.</footer>
+    </section>
+
+    <section id="slide-10" class="slide" data-section="principal" data-title="Estados y flujos">
+      <div class="slide-head"><span>09</span><h2>Los estados internos muestran por qué el caudal responde de forma distinta</h2><p>Seleccione M2 o M4b para revisar las representaciones finales disponibles.</p></div>
+      <div class="segmented" data-toggle="process"><button class="selected" data-view="m2">M2 y M4b agregados</button><button data-view="bands">M4b por banda</button></div>
+      <figure id="processM2" class="switchable"><img class="zoomable" src="assets/figuras/procesos_m2_m4b.png" alt="Procesos internos comparados M2 y M4b"><figcaption>ET real, almacenamientos y flujos internos agregados.</figcaption></figure>
+      <figure id="processBands" class="switchable hidden"><img class="zoomable" src="assets/figuras/procesos_m4b_bandas.png" alt="Procesos M4b por bandas"><figcaption>Los pesos espaciales agregan los cuatro comportamientos locales.</figcaption></figure>
+      <footer>Estados conceptuales: no equivalen a mediciones directas de suelo o acuífero</footer>
+    </section>
+
+    <section id="slide-11" class="slide" data-section="principal" data-title="Eventos hidrológicos">
+      <div class="slide-head"><span>10</span><h2>Tres eventos prueban mecanismos distintos</h2><p>Seleccione un episodio para ver hidrograma y lectura física.</p></div>
+      <div class="tabs" data-tabs="events"><button class="selected" data-event="creciente">Creciente 2020</button><button data-event="recesion">Recesión 2024</button><button data-event="transicion">Transición 2013</button></div>
+      <div class="event-grid"><figure><img id="eventImage" class="zoomable" src="assets/figuras/evento_creciente_2020.png" alt="Evento seleccionado"><figcaption id="eventCaption">2020-01-18 a 2020-02-08</figcaption></figure><aside id="eventText"><h3>Creciente 2020</h3><p>Pico observado 20,79 mm/día. M1: 6,65; M2: 13,80; M4a: 13,60; M4b: 13,80 mm/día. Los HBV coinciden en la fecha de pico y subestiman su magnitud aproximadamente 34 %.</p></aside></div>
+      <footer>Ventanas comunes: creciente, recesión prolongada y transición seca–húmeda</footer>
+    </section>
+
+    <section id="slide-12" class="slide" data-section="principal" data-title="Tránsito de Nash">
+      <div class="slide-head"><span>11</span><h2>Nash retrasa y atenúa la respuesta rápida sin alterar qb</h2><p>Generación de escorrentía y tránsito son procesos distintos.</p></div>
+      <div class="two-col figure-with-note"><figure><img class="zoomable" src="assets/figuras/nash_metricas.png" alt="Métricas con y sin tránsito Nash"><figcaption>Experimento histórico predeclarado: n=3, k=1 día.</figcaption></figure><div><h3>Cascada de reservorios</h3><div class="nash-cascade"><span>qr</span><i>→</i><span>R₁</span><i>→</i><span>R₂</span><i>→</i><span>R₃</span><i>→</i><span>qr trans.</span></div><p><code>h(t)=tⁿ⁻¹e⁻ᵗ⁄ᵏ/[kⁿΓ(n)]</code>. Los pesos discretos convolucionan exclusivamente qr; qb permanece idéntico.</p><p>El balance global y la cola completa se auditaron. n=3, k=1 día empeoró las métricas: los reservorios HBV ya aportan retardo conceptual.</p></div></div>
+      <footer>Fuente: Nash histórico M2-V1, sin recalibración de HBV</footer>
+    </section>
+
+    <section id="slide-13" class="slide" data-section="principal" data-title="Firmas hidrológicas">
+      <div class="slide-head"><span>12</span><h2>Las firmas revelan sesgos que una métrica global no muestra</h2><p>FDC, estacionalidad y BFI complementan NSE y KGE.</p></div>
+      <div class="two-col compact-row"><figure><img class="zoomable" src="assets/figuras/fdc_m1_m2_m4.png" alt="Curvas de duración de caudales"><figcaption>Q5, Q50 y Q95 se leen por probabilidad de excedencia.</figcaption></figure><figure><img class="zoomable" src="assets/figuras/estacionalidad_m1_m2_m4.png" alt="Estacionalidad de caudales"><figcaption>Ciclo anual y variabilidad entre modelos.</figcaption></figure></div>
+      <div class="note-strip"><b>Bloque B, Q95:</b> observado 0,205; M1 0,119; M2 0,409; M4a 0,421; M4b 0,409 mm/día. Los HBV aproximan el doble del caudal bajo observado. BFI Lyne–Hollick: 0,148–0,212 para α=0,90–0,95; la separación es empírica y qb conceptual.</div>
+      <footer>Fuentes: firmas homogéneas y BFI observado Lyne–Hollick</footer>
+    </section>
+
+    <section id="slide-14" class="slide" data-section="principal" data-title="Sensibilidad y equifinalidad">
+      <div class="slide-head"><span>13</span><h2>Las respuestas dependen de parámetros, forzamientos y humedad inicial</h2><p>La sensibilidad explica mecanismos; la equifinalidad examina parámetros con desempeño similar.</p></div>
+      <div class="three-col figures-three"><figure><img class="zoomable" src="assets/figuras/sensibilidad_m2.png" alt="Sensibilidad M2"><figcaption>M2: cambios de parámetros y forzamientos.</figcaption></figure><figure><img class="zoomable" src="assets/figuras/sensibilidad_m1.png" alt="Sensibilidad M1"><figcaption>M1: precipitación y ETp.</figcaption></figure><figure><img class="zoomable" src="assets/figuras/mc2000_nse.png" alt="Distribución de NSE de MC2000"><figcaption>MC2000: 2.000 muestras válidas y únicas.</figcaption></figure></div>
+      <div class="takeaway"><b>Sensibilidad:</b> FC cambia la capacidad de SM; PERC regula D hacia L; k₁ y k₂ controlan vaciado rápido y lento; P, ETp y humedad inicial modifican la partición entre ET, almacenamiento y q. <b>MC:</b> NSE de referencia 0,865483; umbral 0,815483; mejor muestra de 2.000: 0,806438. No hubo conjuntos aceptados con ΔNSE≤0,05. Esto describe la muestra independiente, no demuestra ausencia matemática de equifinalidad.</div>
+      <details><summary>Alcance de FC</summary><p>FC +25 % y +50 % se presentan como perturbaciones diagnósticas fuera de la caja [20, 800] mm: son matemáticamente admisibles, no capacidades físicas verificadas.</p></details>
+      <footer>Sobol global/local, sensibilidad OAT y MC2000 se mantienen como diseños separados</footer>
+    </section>
+
+    <section id="slide-15" class="slide" data-section="principal" data-title="Profundización física">
+      <div class="slide-head"><span>14</span><h2>Retención del suelo y respuesta conceptual: evidencia disponible y límites</h2><p>El módulo vincula el almacenamiento disponible del suelo con la estructura conceptual de los modelos, sin sustituir mediciones hidráulicas.</p></div>
+      <div class="two-col figure-with-note"><figure><img class="zoomable" src="assets/figuras/parametrizaciones_hbv.png" alt="Parametrizaciones físicas HBV"><figcaption>Experimentos HBV con igual P, ETp y humedad relativa inicial.</figcaption></figure><div><h3>Módulo B: alcance verificable</h3><p><b>Evidencia disponible:</b> perfiles de retención y AWC, estimado con θ(wv0033)−θ(wv1500) hasta 1 m mediante intersección conservativa.</p><p><b>Evidencia complementaria:</b> SM, U, L, R, X, D, qr y qb representan almacenamientos y flujos conceptuales del modelo hidrológico. PERC y k₂ no son conductividades hidráulicas medidas.</p><p><b>Evidencia no localizada:</b> curvas K(θ), aplicación cuantitativa de Darcy, cálculos de acuífero libre y conexión río–acuífero. No se infieren estas actividades a partir de las trazas HBV.</p><a class="jump" href="#a-modulo-b">Ver matriz de evidencia del módulo B</a></div></div>
+      <footer>El AWC y los experimentos HBV pertenecen al núcleo de modelación; los alcances no localizados permanecen explícitamente delimitados en el Anexo A11.</footer>
+    </section>
+
+    <section id="slide-16" class="slide" data-section="principal" data-title="Comparación científica">
+      <div class="slide-head"><span>15</span><h2>La complejidad agrega procesos, pero no garantiza mejora uniforme</h2><p>La comparación distingue calibraciones de experimentos controlados sin reajuste.</p></div>
+      <div class="comparison-grid"><article><h3>M1 → M2</h3><p>El suelo y las salidas rápida/lenta elevan la capacidad de reproducir Q en A.</p></article><article><h3>M2 → M4a</h3><p>Los forzamientos por banda cambian poco NSE en esta cuenca y protocolo.</p></article><article><h3>M4a → M4b</h3><p>AWC espacial aporta trazabilidad física de almacenamiento, sin mejora uniforme de caudal.</p></article><article><h3>M2 con Nash</h3><p>El tránsito agrega atenuación y desfase, pero el experimento n=3, k=1 día empeora las métricas históricas.</p></article></div>
+      <figure class="wide-figure"><img class="zoomable" src="assets/figuras/eventos_error_volumen.png" alt="Errores de volumen de eventos"><figcaption>Los eventos muestran limitaciones compartidas que las métricas agregadas ocultan.</figcaption></figure>
+      <footer>Bloque B se reporta sin utilizarlo para seleccionar el modelo</footer>
+    </section>
+
+    <section id="slide-17" class="slide" data-section="principal" data-title="Conclusiones">
+      <div class="slide-head"><span>16</span><h2>Conclusiones para seguir el agua con cautela</h2><p>Las conclusiones responden a las hipótesis y preservan las limitaciones del proyecto.</p></div>
+      <div class="conclusion-list"><article><b>Almacenamientos</b><p>M1 obtuvo NSE A=0,541. Al introducir SM, U y L, M2 alcanzó 0,865: el cambio principal surge al representar suelo y respuestas rápida/lenta.</p></article><article><b>Heterogeneidad espacial</b><p>M4a alcanzó NSE A=0,867 y M4b 0,866. Las bandas hacen explícitos forzamientos y FCᵢ, pero esta diferencia no demuestra superioridad física global.</p></article><article><b>Transferencia y eventos</b><p>En B los HBV mantienen NSE≈0,818–0,820, con sesgo positivo de volumen. Los picos de creciente y las recesiones muestran límites que NSE no resume.</p></article><article><b>Identificación</b><p>El caudal, ET externa y MC2000 no permiten una identificación única de procesos internos. Estados y componentes se interpretan como variables conceptuales.</p></article><article><b>Reproducibilidad</b><p>Balances, semillas, parámetros congelados, hipótesis previas, Git y auditorías dejan trazabilidad verificable.</p></article></div>
+      <div class="note-strip">El caudal no identifica de forma única parámetros ni almacenamientos internos. Las referencias de ET, los estados conceptuales y las separaciones de caudal se interpretan dentro de su soporte, no como mediciones directas.</div>
+      <footer>Anexos: hipótesis completas, límites, auditorías, datos y código</footer>
+    </section>
+
+    <section class="slide annex" id="a-datos" data-section="anexo" data-title="Anexo · datos y balance"><div class="slide-head"><span>A1</span><h2>Datos, unidades y cobertura</h2></div><div class="source-table"><table><thead><tr><th>Serie</th><th>Periodo</th><th>Unidad</th><th>Cobertura y función</th></tr></thead><tbody><tr><td>PL</td><td>1998-01 a 2024-10</td><td>mm/día</td><td>Precipitación local, distribuida diariamente entre cuatro bandas</td></tr><tr><td>ERA5-Land</td><td>1998-01 a 2024-10</td><td>mm/día</td><td>Patrón espacial de P y ETo/ETp por banda</td></tr><tr><td>Q CAMELS-BR</td><td>Máscara A/B</td><td>mm/día</td><td>3.881 fechas A y 4.465 B con observación válida</td></tr><tr><td>TerraClimate / MOD16</td><td>Mensual coincidente</td><td>mm/mes</td><td>Referencias externas de ET, no observaciones directas</td></tr></tbody></table></div><p>La conversión de caudal usa q=86,4·Q/A con A=2.792,806 km². Los días sin Q se mantienen en simulación y balance.</p><a class="jump" href="#slide-3">Volver a datos y balance</a></section>
+    <section class="slide annex" id="a-codigo" data-section="anexo" data-title="Anexo · proceso a código"><div class="slide-head"><span>A2</span><h2>Seguimiento manual de dos días HBV</h2></div><div class="source-table"><table><thead><tr><th>Configuración sintética</th><th>Valor</th><th>Unidad / función</th></tr></thead><tbody><tr><td>FC; β; LP</td><td>100; 2; 0,70</td><td>mm; —; fracción de FC</td></tr><tr><td>PERC; k₁; k₂</td><td>2; 0,40; 0,05</td><td>mm/día; d⁻¹; d⁻¹</td></tr><tr><td>Estados iniciales día 1</td><td>SM=50; U=10; L=20</td><td>mm</td></tr><tr><td>Forzamientos día 1</td><td>P=80; ETp=4</td><td>mm/día</td></tr></tbody></table></div><p>Con FC=100, SMprev=50 y P=80, R=20 implica β=2. Estos parámetros son sintéticos de verificación, no los parámetros calibrados de M2.</p><div id="manualTable" class="data-table loading">Cargando seguimiento manual…</div><p><b>Etapa 1:</b> R, Wbruto, X, W, E y SMnuevo. <b>Etapa 2:</b> U*=Uprev+R+X, D y qr. <b>Etapa 3:</b> L*=Lprev+D y qb. <b>Etapa 4:</b> q=qr+qb y estados finales.</p><a class="jump" href="#slide-5">Volver al diagrama HBV</a></section>
+    <section class="slide annex" id="a-parametros" data-section="anexo" data-title="Anexo · parámetros"><div class="slide-head"><span>A3</span><h2>Parámetros, rangos y restricciones</h2></div><div class="source-table"><table><thead><tr><th>Modelo</th><th>Parámetros libres</th><th>Valor V1 documentado</th><th>Restricción</th></tr></thead><tbody><tr><td>M1</td><td>k [d⁻¹], Sc [mm]</td><td>k=0,01552; Sc=77,806</td><td>Estados no negativos</td></tr><tr><td>M2</td><td>FC, β, LP, PERC [mm/d], k₁, k₂ [d⁻¹]</td><td>FC=688,374; β=0,522; LP=0,129; PERC=2,620; k₁=0,160; k₂=0,00786</td><td>20≤FC≤800; 0&lt;k₂&lt;k₁&lt;1</td></tr><tr><td>M4a</td><td>Seis HBV compartidos</td><td>FC=706,191; β=0,502; LP=0,119; PERC=2,571; k₁=0,157; k₂=0,00745</td><td>FC común</td></tr><tr><td>M4b</td><td>λ, β, LP, PERC, k₁, k₂</td><td>λ=4,994; FCᵢ=603,57–669,68 mm</td><td>FCᵢ=λ·AWCᵢ</td></tr></tbody></table></div><p>Semilla 202609 y protocolo Differential Evolution se preservan con rangos congelados.</p></section>
+    <section class="slide annex" id="a-calentamiento" data-section="anexo" data-title="Anexo · calentamiento"><div class="slide-head"><span>A4</span><h2>Calentamiento y máscaras</h2></div><div class="timeline"><div class="warm"><b>60 × 577 días</b><span>Convergencia de SM, U y L sin usar Q observado como entrada</span></div><div class="block a"><b>A</b><span>4.383 simulados / 3.881 Q válidos</span></div><div class="block b"><b>B</b><span>4.749 simulados / 4.465 Q válidos</span></div></div><p>La máscara de evaluación filtra únicamente las métricas. El balance físico conserva todos los días simulados.</p></section>
+    <section class="slide annex" id="a-masa" data-section="anexo" data-title="Anexo · masa"><div class="slide-head"><span>A5</span><h2>Balances de masa y pruebas físicas</h2></div><div class="source-table"><table><thead><tr><th>Modelo</th><th>Residual máximo</th><th>Tolerancia interpretada</th><th>Pruebas</th></tr></thead><tbody><tr><td>M1</td><td>7,46×10⁻¹⁴ mm/día</td><td>Punto flotante, ~10⁻¹² mm</td><td>Auditoría histórica y exportación independiente</td></tr><tr><td>M2</td><td>5,68×10⁻¹⁴ mm</td><td>Punto flotante, ~10⁻¹² mm</td><td>4 escenarios independientes y corrupciones detectadas</td></tr><tr><td>M4a</td><td>1,59×10⁻¹³ mm</td><td>Punto flotante, ~10⁻¹² mm</td><td>Trazas por banda, cuenca y cierre ponderado</td></tr><tr><td>M4b</td><td>1,74×10⁻¹³ mm</td><td>Punto flotante, ~10⁻¹² mm</td><td>Trazas por banda, cuenca y cierre ponderado</td></tr></tbody></table></div><p>Auditorías independientes cubrieron ecuaciones, estados, flujos, máscaras, conversiones e independencia de Q. Las corrupciones deliberadas se detectaron.</p><div class="note-strip">Un residual numérico de este orden expresa aritmética de punto flotante, no incertidumbre física ni exactitud de los procesos representados.</div></section>
+    <section class="slide annex" id="a-eventos" data-section="anexo" data-title="Anexo · eventos"><div class="slide-head"><span>A6</span><h2>Eventos, firmas y BFI</h2></div><div class="two-col compact-row"><figure><img class="zoomable" src="assets/figuras/evento_recesion_2024.png" alt="Recesión 2024"></figure><figure><img class="zoomable" src="assets/figuras/evento_transicion_2013.png" alt="Transición 2013"></figure></div><p>Ventanas: creciente 2020-01-18 a 2020-02-08; recesión 2024-05-31 a 2024-07-31; transición 2013-02-13 a 2013-03-15. BFI observado Lyne–Hollick depende de α=0,90–0,95.</p></section>
+    <section class="slide annex" id="a-nash" data-section="anexo" data-title="Anexo · Nash"><div class="slide-head"><span>A7</span><h2>Pesos, cola y conservación de Nash</h2></div><p><code>h(t)=tⁿ⁻¹ exp(−t/k) / [kⁿ Γ(n)]</code>, con n=3 y k=1 día. La convolución se aplica únicamente a qr: <code>qNash=conv(qr,h)+qb</code>.</p><div class="source-table"><table><thead><tr><th>Control</th><th>Resultado</th></tr></thead><tbody><tr><td>Primeros pesos diarios</td><td>0,08030; 0,24302; 0,25349; 0,18509; 0,11345; 0,06268; 0,03233</td></tr><tr><td>Suma de pesos</td><td>1,0000000000000002</td></tr><tr><td>Volumen entrada / salida ventana</td><td>6,0 / 5,99999955 mm</td></tr><tr><td>Almacenamiento final de tránsito</td><td>4,51×10⁻⁷ mm</td></tr><tr><td>Residual independiente</td><td>2,93×10⁻¹⁶ mm</td></tr></tbody></table></div><p>La cola completa se conserva fuera de las métricas históricas. El experimento empeoró NSE 0,1471 en A y 0,1512 en B, y KGE 0,0803 en A y 0,0788 en B. No se recalibró M2.</p><img class="zoomable annex-img" src="assets/figuras/nash_metricas.png" alt="Resultados de Nash"></section>
+    <section class="slide annex" id="a-sensibilidad" data-section="anexo" data-title="Anexo · sensibilidad"><div class="slide-head"><span>A8</span><h2>Sensibilidad: parámetros, forzamientos y estados</h2></div><div class="two-col compact-row"><figure><img class="zoomable" src="assets/figuras/sensibilidad_local_m2.png" alt="Sensibilidad local M2"></figure><figure><img class="zoomable" src="assets/figuras/sensibilidad_m1.png" alt="Sensibilidad M1"></figure></div><p>Los diseños OAT, Sobol y sensibilidad local no se mezclan. FC +25 % y +50 % se muestran como diagnósticos fuera de la caja de calibración [20,800] mm.</p></section>
+    <section class="slide annex" id="a-equifinalidad" data-section="anexo" data-title="Anexo · equifinalidad"><div class="slide-head"><span>A9</span><h2>Diseños de equifinalidad y MC2000</h2></div><div class="two-col compact-row"><figure><img class="zoomable" src="assets/figuras/mc2000_correlaciones.png" alt="Correlaciones MC2000"></figure><figure><img class="zoomable" src="assets/figuras/mc2000_parametros.png" alt="Parámetros de mejores muestras MC2000"></figure></div><p>Sobol global, Sobol local y MC independiente son diseños distintos. MC2000 contiene 2.000 muestras válidas, únicas y sin conjuntos dentro del umbral ΔNSE≤0,05.</p></section>
+    <section class="slide annex" id="a-hipotesis" data-section="anexo" data-title="Anexo · hipótesis y auditoría"><div class="slide-head"><span>A10</span><h2>Hipótesis, uso de IA y trazabilidad</h2></div><p>Las predicciones originales H01–H12 preceden los experimentos pertinentes. Git conserva decisiones, correcciones de máscaras y reproducciones de calentamiento. La IA apoyó organización, revisión y explicación; el equipo conserva la responsabilidad de hipótesis y decisiones científicas.</p><p>El anexo de fuentes incluye la matriz literal de hipótesis y el registro de predicciones.</p></section>
+    <section class="slide annex" id="a-modulo-b" data-section="anexo" data-title="Anexo · módulo B"><div class="slide-head"><span>A11</span><h2>Módulo B: suelos y flujo subsuperficial</h2></div><div class="source-table"><table><thead><tr><th>Componente solicitado</th><th>Evidencia localizada</th><th>Conclusión para esta presentación</th></tr></thead><tbody><tr><td>Retención y AWC</td><td>θ(wv0033)−θ(wv1500), seis capas, 1 m, intersección conservativa</td><td>Disponible y usado para el escenario AWC de referencia</td></tr><tr><td>Conductividad K(θ), Darcy, perfiles hidráulicos</td><td>No se localizó serie, tabla, figura o script de cálculo específico en el proyecto científico original</td><td>No se muestran curvas ni parámetros no respaldados</td></tr><tr><td>Acuífero libre y conexión río–acuífero</td><td>No se localizó cálculo, geometría, condición de borde o resultado cuantitativo específico</td><td>No se declara actividad completada</td></tr><tr><td>Escorrentía conceptual HBV</td><td>R, X, D, qr y qb en las trazas M2/M4</td><td>Disponible, pero no sustituye un modelo hidráulico de suelo o acuífero</td></tr></tbody></table></div><p>El AWC y los experimentos HBV pertenecen al núcleo de modelación. La evidencia faltante para actividades 2, 3 y 6 del módulo B requiere archivos originales o una autorización futura para desarrollarlas; no se infieren a partir de PERC, k₂ o qb.</p></section>
+  </main>
+
+  <dialog id="figureDialog"><button id="closeDialog" aria-label="Cerrar">×</button><img id="dialogImage" alt="Figura ampliada"><p id="dialogCaption"></p><a id="downloadFigure" download>Descargar figura</a></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
